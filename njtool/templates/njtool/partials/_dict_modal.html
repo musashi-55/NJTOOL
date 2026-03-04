@@ -1,0 +1,14 @@
+<h3>用語検索</h3>
+
+<form hx-get="/search-dict/" hx-target="#dict-result">
+    <input type="text" name="q" placeholder="用語を入力..." value="{{ query }}">
+    <button type="submit">検索</button>
+</form>
+
+<hr> {% if results %} <ul>
+        {% for item in results %} <li>
+                <strong>{{ item.keyword }}</strong><br> {{ item.description }} </li>
+        {% endfor %}
+    </ul>
+{% elif query %} <p>見つかりませんでした。</p>
+{% endif %}

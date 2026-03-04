@@ -1,0 +1,27 @@
+{% extends 'njtool/base.html' %}
+
+{% block content %}
+<h2>コンサル練習クイズ</h2>
+
+<div style="background: white; padding: 20px; border-radius: 10px; border: 2px solid #333; max-width: 500px;">
+    <p><strong>【本日のお客様ステータス】</strong></p>
+    <ul>
+        <li>現在キャリア: {{ carrier }}</li>
+        <li>現在ネット回線: {{ homenet }}</li>
+        <li>使用端末: {{ usephone }}</li>
+        <li>毎月のコストと使い方: {{ runningcost }}</li>
+        <li>主なご要望: <span style="color: blue; font-weight: bold;">{{ need }}</span></li>
+    </ul>
+    
+    <hr>
+    <p>このお客様に最適なプランとキャンペーンを提案してください。</p>
+    
+    <button onclick="location.reload()" style="padding: 10px; background: #007bff; color: white; border: none; cursor: pointer;">
+        次のお客様を呼ぶ（更新）
+    </button>
+</div>
+
+<div style="margin-top: 20px;">
+    <a href="{% url 'home' %}">← ホームに戻る</a>
+</div>
+{% endblock %}

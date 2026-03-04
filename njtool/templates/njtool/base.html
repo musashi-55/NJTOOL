@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ja">
+    <head>
+        <meta charset="UTF-8">
+        <title>通信コンサルツール</title>
+        <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+        
+        <style>
+            body { margin: 0; font-family: sans-serif; background-color: #f5f5f5; }
+            .header { background-color: #333; color: white; padding: 10px; display: flex; justify-content:  space-between; }
+            .dict-modal { position: fixed; right: 0; top: 50px; width: 300px; height: 100vh; background: white; border-left: 2px solid #ccc; padding: 10px; display: none; }
+        </style>
+    </head>
+    <body>
+        <div class="header">
+            <a href="/quiz" style="color: rgb(151, 235, 25);">練習はこちら</a>
+            <button hx-get="/search-dict/" hx-target="#dict-result" onclick="document.getElementById('dict-area').style.display='block'">辞書を開く</button>
+        </div>
+        <nav style="background: #333; color: white; padding: 10px 20px; display: flex; justify-content: space-between; align-items: center;">
+            <div>
+                <a href="{% url 'home' %}" style="color: white; text-decoration: none; font-weight: bold;">NJTOOL</a>
+            </div>
+            
+            {% if user.is_authenticated %}
+            <div>
+                <span>
+                    {% if user.is_senior %}【先】{% else %}【新】{% endif %}
+                    {{ user.username }}さん
+                </span>
+                
+                <form action="{% url 'logout' %}" method="post" style="display: inline; margin-left: 15px;">
+                    {% csrf_token %}
+                    <button type="submit" style="background: none; border: none; color: #ffbcbc; cursor: pointer; text-decoration: underline;">
+                        ログアウト
+                    </button>
+                </form>
+            </div>
+            {% endif %}
+        </nav>
+
+        <div style="padding: 20px;">
+            {% block content %}
+            {% endblock %}
+        </div>
+
+        <div id="dict-area" class="dict-modal">
+            <button onclick="document.getElementById('dict-area').style.display='none'">閉じる</button>
+    
+            <div id="dict-result"></div> 
+        </div>
+    </body>
+</html>

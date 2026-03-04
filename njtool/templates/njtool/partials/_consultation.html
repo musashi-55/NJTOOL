@@ -1,0 +1,1697 @@
+<form id="consult-ui" hx-headers='{"X-CSRFToken": "{{ csrf_token }}"}' 
+      style="background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+    <div style="display: flex; gap: 5px; margin-bottom: 15px; border-bottom: 2px solid #ccc;">
+        <button type="button" id="btn-rookie" onclick="switchTab('tab-rookie')" 
+                style="padding: 10px 20px; font-size: 16px; cursor: pointer; background: #007bff; color: white; border: none; border-radius: 5px 5px 0 0;">
+            ヒアリング表
+        </button>
+        <button type="button" id="btn-senior" onclick="switchTab('tab-senior')" 
+                style="padding: 10px 20px; font-size: 16px; cursor: pointer; background: #eee; color: #333; border: none; border-radius: 5px 5px 0 0;">
+            その他
+        </button>
+    </div>
+
+ <div id="tab-rookie" style="display: block;">
+    <div style="display: flex; gap: 20px; width: 100%;">
+    <div style="flex: 1;">
+        <div style="margin-bottom: 20px; border-bottom: 2px solid #333; padding-bottom: 10px;">
+            <span style="font-size: 14px; color: #666;">お客様名：</span>
+            <input type="text" name="customer_name" value="{{ customer.name }}"
+                style="font-size: 24px; font-weight: bold; border: none; border-bottom: 1px dashed #ccc; outline: none; width: 300px;"
+                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" 
+                hx-trigger="keyup changed delay:1s"
+                placeholder="名前を入力してください">
+        </div>
+        
+        <table style="width: 100%; table-layout:fixed; border-collapse: collapse; margin-top: 10px;">
+            <tr>
+                <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4; width: 15%; font-size: 85%;">現在キャリア</th>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="carrier1" value="{{ consult.carrier1|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;" placeholder="例: ドコモ"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="carrier2" value="{{ consult.carrier2|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="carrier3" value="{{ consult.carrier3|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="carrier4" value="{{ consult.carrier4|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="carrier5" value="{{ consult.carrier5|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">現在の機種</th>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="device1" value="{{ consult.device1|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;" placeholder="例: iPhone 15"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="device2" value="{{ consult.device2|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="device3" value="{{ consult.device3|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="device4" value="{{ consult.device4|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="device5" value="{{ consult.device5|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4; font-size: 85%;">データ通信料(GB)</th>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="mobileData1" value="{{ consult.mobileData1|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;" placeholder="例: 10GB"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="mobileData2" value="{{ consult.mobileData2|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="mobileData3" value="{{ consult.mobileData3|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="mobileData4" value="{{ consult.mobileData4|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="mobileData5" value="{{ consult.mobileData5|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">通話料</th>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="talkCost1" value="{{ consult.talkCost1|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;" placeholder="例: 24Hカケホ・約500円"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="talkCost2" value="{{ consult.talkCost2|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="talkCost3" value="{{ consult.talkCost3|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="talkCost4" value="{{ consult.talkCost4|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="talkCost5" value="{{ consult.talkCost5|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">支払額</th>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="totalCost1" value="{{ consult.totalCost1|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;" placeholder="例: 〇〇〇〇円"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="totalCost2" value="{{ consult.totalCost2|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="totalCost3" value="{{ consult.totalCost3|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="totalCost4" value="{{ consult.totalCost4|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="totalCost5" value="{{ consult.totalCost5|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+            </tr>
+            <!-- <tr>
+                <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">その他メモ</th>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <textarea name="junior_memo" style="width: 100%; height: 100px; border: none; outline: none;"
+                              hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                              {% if user.is_senior %}disabled{% endif %}>{{ consult.junior_memo|default_if_none:"" }}</textarea>
+                </td>
+            </tr> -->
+        </table>
+        <h2 style="margin-top: 5;">　↓　3,850円 / 4,950円　ｘ
+                <input type="text" name="MNPCount" value="{{ consult.MNPCount|default_if_none:'' }}"
+                    style="width: 6%; border: none; outline: none; font-size: 30; text-align: center;"
+                    hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                    {% if user.is_senior %}disabled{% endif %}>
+        台＜ＭＮＰ＞</h2>
+
+        <table style="width: 100%; table-layout:fixed; border-collapse: collapse; margin-top: 10px;">
+            <tr>
+                <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4; width: 15%; font-size: 85%;">キャリア</th>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newCarrier1" value="{{ consult.newCarrier1|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;" placeholder="例: AU"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newCarrier2" value="{{ consult.newCarrier2|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newCarrier3" value="{{ consult.newCarrier3|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newCarrier4" value="{{ consult.newCarrier4|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newCarrier5" value="{{ consult.newCarrier5|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">希望機種</th>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newDevice1" value="{{ consult.newDevice1|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;" placeholder="例: iPhone 15"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newDevice2" value="{{ consult.newDevice2|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newDevice3" value="{{ consult.newDevice3|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newDevice4" value="{{ consult.newDevice4|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newDevice5" value="{{ consult.newDevice5|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4; font-size: 85%;">データ通信料(GB)</th>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newMobileData1" value="{{ consult.newMobileData1|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;" placeholder="例: 10GB"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newMobileData2" value="{{ consult.newMobileData2|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newMobileData3" value="{{ consult.newMobileData3|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newMobileData4" value="{{ consult.newMobileData4|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newMobileData5" value="{{ consult.newMobileData5|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4; font-size: 85%;">基本料</th>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="baseCost1" value="{{ consult.baseCost1|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="baseCost2" value="{{ consult.baseCost2|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="baseCost3" value="{{ consult.baseCost3|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="baseCost4" value="{{ consult.baseCost4|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="baseCost5" value="{{ consult.baseCost5|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">通話料</th>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newTalkCost1" value="{{ consult.newTalkCost1|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;" placeholder="例: 24Hカケホ・約500円"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newTalkCost2" value="{{ consult.newTalkCost2|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newTalkCost3" value="{{ consult.newTalkCost3|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newTalkCost4" value="{{ consult.newTalkCost4|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newTalkCost5" value="{{ consult.newTalkCost5|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">カード割</th>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="card1" value="{{ consult.card1|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="card2" value="{{ consult.card2|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="card3" value="{{ consult.card3|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="card4" value="{{ consult.card4|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="card5" value="{{ consult.card5|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">でんき割</th>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="electric1" value="{{ consult.electric1|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="electric2" value="{{ consult.electric2|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="electric3" value="{{ consult.electric3|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="electric4" value="{{ consult.electric4|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="electric5" value="{{ consult.electric5|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">家族割</th>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="family1" value="{{ consult.family1|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="family2" value="{{ consult.family2|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="family3" value="{{ consult.family3|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="family4" value="{{ consult.family4|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="family5" value="{{ consult.family5|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">NET割</th>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="net1" value="{{ consult.net1|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="net2" value="{{ consult.net2|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="net3" value="{{ consult.net3|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="net4" value="{{ consult.net4|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="net5" value="{{ consult.net5|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+            </tr>
+            <tr>
+                <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">支払額</th>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newTotalCost1" value="{{ consult.newTotalCost1|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;" placeholder="例: 〇〇〇〇円"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newTotalCost2" value="{{ consult.newTotalCost2|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newTotalCost3" value="{{ consult.newTotalCost3|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newTotalCost4" value="{{ consult.newTotalCost4|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <input type="text" name="newTotalCost5" value="{{ consult.newTotalCost5|default_if_none:'' }}"
+                           style="width: 100%; border: none; outline: none;"
+                           hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                           {% if user.is_senior %}disabled{% endif %}>
+                </td>
+            </tr>
+            <!-- <tr>
+                <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">その他メモ</th>
+                <td style="border: 1px solid #ddd; padding: 8px;">
+                    <textarea name="junior_memo" style="width: 100%; height: 100px; border: none; outline: none;"
+                              hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                              {% if user.is_senior %}disabled{% endif %}>{{ consult.junior_memo|default_if_none:"" }}</textarea>
+                </td>
+            </tr> -->
+        </table>
+        
+        頭金<input type="text" name="downPaymentValue" value="{{ consult.downPaymentValue|default_if_none:'' }}"
+                    style="width: 15%; border: none; outline: none; font-size: 15; text-align: right;"
+                    hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                    {% if user.is_senior %}disabled{% endif %}>円（当日）　　　
+        
+        補償<input type="text" name="compensationValue" value="{{ consult.compensationValue|default_if_none:'' }}"
+                    style="width: 15%; border: none; outline: none; font-size: 15; text-align: right;"
+                    hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                    {% if user.is_senior %}disabled{% endif %}>円/月
+        <br>
+        事務手数料<input type="text" name="commissionValue" value="{{ consult.commissionValue|default_if_none:'' }}"
+                    style="width: 15%; border: none; outline: none; font-size: 15; text-align: right;"
+                    hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                    {% if user.is_senior %}disabled{% endif %}>円(初月)　
+
+        データ移行<input type="text" name="migrationValue" value="{{ consult.migrationValue|default_if_none:'' }}"
+                    style="width: 15%; border: none; outline: none; font-size: 15; text-align: right;"
+                    hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                    {% if user.is_senior %}disabled{% endif %}>円（当日）
+
+        <br>
+        オプション<input type="text" name="optionValue" value="{{ consult.optionValue|default_if_none:'' }}"
+                    style="width: 15%; border: none; outline: none; font-size: 15; text-align: right;"
+                    hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                    {% if user.is_senior %}disabled{% endif %}>円/月 　　
+
+        メール持ち運び<input type="text" name="mailValue" value="{{ consult.mailValue|default_if_none:'' }}"
+                    style="width: 15%; border: none; outline: none; font-size: 15; text-align: right;"
+                    hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                    {% if user.is_senior %}disabled{% endif %}>円/月
+
+    </div>
+
+    <div style="flex: 1;">
+        <h4>利用中Wi-Fi　（
+            <input type="text" name="Gbps" value="{{ consult.Gbps|default_if_none:'' }}"
+                    style="width: 6%; border: none; outline: none; font-size: 15; text-align: center;"
+                    hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                    {% if user.is_senior %}disabled{% endif %}>bps）
+        </h4>
+        <input type="text" name="usingWifi" value="{{ consult.usingWifi|default_if_none:'' }}"
+                style="width: 30%;  font-size: 30; text-align: center; float:left;"
+                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                {% if user.is_senior %}disabled{% endif %}><h2>＜NET / TEL / TV＞</h2>
+                
+        <div style="display: grid; grid-template-columns: 50px 150px 150px; grid-template-rows: 30px 30px;">
+            <h1 style="float:left; grid-row: 1/3;">↓</h1><label style="grid-column: 2; grid-row: 1; display: flex; align-items: center; cursor: pointer;">
+                            <input type="radio" name="order" value="新規" {% if consult.order == '新規' %}checked{% endif %}
+                            style="width: 6%; border: none; outline: none; font-size: 30; text-align: center;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                            {% if user.is_senior %}disabled{% endif %}>新規</label>
+
+                            <label style="grid-column: 2; grid-row: 2; display: flex; align-items: center; cursor: pointer;">
+                                <input type="radio" name="order" value="事業者変更" {% if consult.order == '事業者変更' %}checked{% endif %}
+                                style="width: 6%; border: none; outline: none; font-size: 30; text-align: center;"
+                                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                                {% if user.is_senior %}disabled{% endif %}>事業者変更</label>
+            
+            <div style="grid-column: 3; grid-row: 1/3; display: flex; align-items: baseline; padding-left: 10px;">
+                <span style="white-space: nowrap;">支払額</span>
+                <input type="text" name="nowCost" value="{{ consult.nowCost|default_if_none:'' }}"
+                    style="width: 120px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+               hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+               {% if user.is_senior %}disabled{% endif %}><span style="white-space: nowrap;">円/月</span>
+
+            </div>
+
+            <div style="grid-column: 3; grid-row: 2/3; display: flex; align-items: baseline; padding-right: 50px;">
+                <input type="checkbox" name="rack" {% if consult.rack  %}checked{% endif %}
+                    style="width: 120px; border: none; border-bottom: 1px solid #000; outline: none; text-align: center; font-size: 18px; margin: 0 5px;"
+                    hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                    {% if user.is_senior %}disabled{% endif %}>
+                <span style="white-space: nowrap;">ラック検索（</span>
+                <input type="text" name="nowRack" value="{{ consult.nowRack|default_if_none:'' }}"
+                    style="width: 30px; border: none; outline: none; font-size: 18px; margin: 0 5px;"
+               hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+               {% if user.is_senior %}disabled{% endif %}>
+                <span style="white-space: nowrap;">bps）</span>
+
+
+            </div>
+            
+        </div>
+
+        <h4>予定Wifi（
+            <input type="text" name="willGbps" value="{{ consult.willGbps|default_if_none:'' }}"
+                    style="width: 6%; border: none; outline: none; font-size: 20; text-align: center;"
+                    hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                    {% if user.is_senior %}disabled{% endif %}>bps）
+        </h4>
+                    
+        <input type="text" name="willWifi" value="{{ consult.willWifi|default_if_none:'' }}"
+                style="width: 30%;  font-size: 30; text-align: center; float:left;"
+                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                {% if user.is_senior %}disabled{% endif %}>
+
+        <span style="white-space: nowrap;">　　NET</span>
+                <input type="text" name="netCost" value="{{ consult.netCost|default_if_none:'' }}"
+                    style="width: 90px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+               hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+               {% if user.is_senior %}disabled{% endif %}><span style="white-space: nowrap;">円/月</span>
+        
+        <br><br>
+        <div style="display: grid; grid-template-columns: 80px 130px 200px; grid-template-rows: 30px 30px 30px 30px 30px;">
+            <span style="grid-column: 1; grid-row: 1; text-align: center;">特典条件</span>
+            <span style="white-space: nowrap; grid-column: 2; grid-row: 1;"><input type="text" name="tokuten1" value="{{ consult.tokuten1|default_if_none:'' }}"
+                    style="width: 90px; border: none; border-bottom: 1px solid #000; outline: none; text-align: left; font-size: 18px; margin: 0 5px;"
+                    hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                    {% if user.is_senior %}disabled{% endif %}></span>
+            
+            <span style="white-space: nowrap; grid-column: 2; grid-row: 2;"><input type="text" name="tokuten2" value="{{ consult.tokuten2|default_if_none:'' }}"
+                    style="width: 90px; border: none; border-bottom: 1px solid #000; outline: none; text-align: left; font-size: 18px; margin: 0 5px;"
+                    hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                    {% if user.is_senior %}disabled{% endif %}></span>
+
+            <span style="grid-column: 2; grid-row: 3;"><input type="text" name="tokuten3" value="{{ consult.tokuten3|default_if_none:'' }}"
+                    style="width: 90px; border: none; border-bottom: 1px solid #000; outline: none; text-align: left; font-size: 18px; margin: 0 5px;"
+                    hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                    {% if user.is_senior %}disabled{% endif %}></span>
+
+            <span style="grid-column: 3; grid-row: 1;">TEL
+                <input type="text" name="telCost" value="{{ consult.telCost|default_if_none:'' }}"
+                    style="width: 90px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+               hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+               {% if user.is_senior %}disabled{% endif %}>円/月</span>
+
+            <span style="white-space: nowrap; grid-column: 3; grid-row: 2;">TV
+                <input type="text" name="tvCost" value="{{ consult.tvCost|default_if_none:'' }}"
+                    style="width: 90px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+               hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+               {% if user.is_senior %}disabled{% endif %}>円/月</span>
+
+            <span style="white-space: nowrap; grid-column: 3; grid-row: 3;">Wi-fiルーター
+                <input type="text" name="router" value="{{ consult.router|default_if_none:'' }}" placeholder="購入orレンタル"
+                    style="width: 90px; border: none; border-bottom: 1px solid #000; outline: none; text-align: left; font-size: 13px; margin: 0 5px;"
+               hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+               {% if user.is_senior %}disabled{% endif %}></span>
+
+            <span style="white-space: nowrap; grid-column: 3; grid-row: 4;">その他オプション
+                <input type="text" name="othersOP" value="{{ consult.othersOP|default_if_none:'' }}"
+                    style="width: 90px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+               hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+               {% if user.is_senior %}disabled{% endif %}>円/月</span>
+
+            <span style="white-space: nowrap; grid-column: 3; grid-row: 5;">支払額
+                <input type="text" name="BBtotalCost" value="{{ consult.BBtotalCost|default_if_none:'' }}"
+                    style="width: 90px; border: none; border-bottom: 3px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+               hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+               {% if user.is_senior %}disabled{% endif %}>円/月</span>
+        </div>
+
+        <div style="display: grid; grid-template-columns: 175px 175px 175px; grid-template-rows: 30px 30px;">
+            <span style="white-space: nowrap; grid-column: 1; grid-row: 1;">工事費
+                <input type="text" name="BBinstallationCost" value="{{ consult.BBinstallationCost|default_if_none:'' }}"
+                    style="width: 90px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+               hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+               {% if user.is_senior %}disabled{% endif %}>円</span>
+
+            <span style="white-space: nowrap; grid-column: 1; grid-row: 2;">割引
+                <input type="text" name="BBDiscount" value="{{ consult.BBDiscount|default_if_none:'' }}"
+                    style="width: 90px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+               hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+               {% if user.is_senior %}disabled{% endif %}>円</span>
+
+            <span style="white-space: nowrap; grid-column: 2; grid-row: 2;">手数料
+                <input type="text" name="administrationFee" value="{{ consult.administrationFee|default_if_none:'' }}"
+                    style="width: 90px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+               hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+               {% if user.is_senior %}disabled{% endif %}>円</span>
+
+            <span style="white-space: nowrap; grid-column: 3; grid-row: 2;">　　　契約年数
+                <input type="text" name="subscribeYear" value="{{ consult.subscribeYear|default_if_none:'' }}"
+                    style="width: 30px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+               hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+               {% if user.is_senior %}disabled{% endif %}>年</span>
+        </div>
+        <hr style="border: #000; border-top: 2px solid black;  margin: 0;">
+        <br>
+        <div style="display: grid; grid-template-columns: 1fr 1fr;">
+            
+            <div style="grid-column: 1/2;">
+                <div style="display: grid; grid-row: 30px 40px 40px 40px 40px 40px;">
+                    <span style="grid-row: 1;"><input type="text" name="mobilePhone" value="{{ consult.mobilePhone|default_if_none:'' }}" placeholder="機種名・容量・色"
+                    style="width: 90%;  font-size: 20; text-align: center;"
+               hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+               {% if user.is_senior %}disabled{% endif %}></span>
+                </div>
+            
+                <span style="grid-row: 1;">一括
+                <input type="text" name="phoneCost" value="{{ consult.phoneCost|default_if_none:'' }}"
+                    style="width: 100px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+               hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+               {% if user.is_senior %}disabled{% endif %}>円（今日現在）</span>
+
+               <span style="grid-row: 1;">　～24か月
+                <input type="text" name="cutCost1" value="{{ consult.cutCost1|default_if_none:'' }}"
+                    style="width: 75px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+               hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+               {% if user.is_senior %}disabled{% endif %}>円/月</span>
+
+               <span style="grid-row: 1;">　　　　　　　25～48か月
+                <input type="text" name="cutCost2" value="{{ consult.cutCost2|default_if_none:'' }}"
+                    style="width: 75px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+               hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+               {% if user.is_senior %}disabled{% endif %}>円/月</span>
+
+               <span style="grid-row: 1;">　　　　買取日（1週間）
+                <input type="text" name="kaitori" value="{{ consult.kaitori|default_if_none:'' }}" placeholder="〇/〇"
+                    style="width: 75px; border: none; border-bottom: 1px solid #000; outline: none; text-align: center; font-size: 18px; margin: 0 5px;"
+               hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+               {% if user.is_senior %}disabled{% endif %}>まで</span>
+
+
+            </div>
+            <div style="grid-column: 2/3;">
+                <div style="display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;">
+                    <span style="grid-column: 1; grid-row: 1;">
+                        <input type="checkbox" name="isROM" {% if consult.isROM %}checked{% endif %}
+                                style="width: 30px; border: none; border-bottom: 1px solid #000; outline: none; text-align: center;"
+                                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                                {% if user.is_senior %}disabled{% endif %}>
+                        <span style="white-space: nowrap;">ROM</span>
+                    </span>
+
+                    <span style="grid-column: 2; grid-row: 1;">
+                    <input type="checkbox" name="opChanged" {% if consult.opChanged %}checked{% endif %}
+                            style="width: 30px; border: none; border-bottom: 1px solid #000; outline: none; text-align: center;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                            {% if user.is_senior %}disabled{% endif %}>
+                        <span style="white-space: nowrap; font-size: small;">OP・プラン変更</span>
+                    </span>
+
+                    <span style="grid-column: 1; grid-row: 2;">
+                    <input type="checkbox" name="isIDCard" {% if consult.isIDCard %}checked{% endif %}
+                            style="width: 30px; border: none; border-bottom: 1px solid #000; outline: none; text-align: center;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                            {% if user.is_senior %}disabled{% endif %}>
+                        <span style="white-space: nowrap;">本人確認</span>
+                    </span>
+
+                    <span style="grid-column: 2; grid-row: 2;">
+                    <input type="checkbox" name="isTonan" {% if consult.isTonan %}checked{% endif %}
+                            style="width: 30px; border: none; border-bottom: 1px solid #000; outline: none; text-align: center;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                            {% if user.is_senior %}disabled{% endif %}>
+                        <span style="white-space: nowrap;">盗難デバイス</span>
+                    </span>
+
+                    <span style="grid-column: 1; grid-row: 3;">
+                    <input type="checkbox" name="isAgree" {% if consult.isAgree %}checked{% endif %}
+                            style="width: 30px; border: none; border-bottom: 1px solid #000; outline: none; text-align: center;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                            {% if user.is_senior %}disabled{% endif %}>
+                        <span style="white-space: nowrap;">同意書</span>
+                    </span>
+
+                    <span style="grid-column: 2; grid-row: 3;">
+                    <input type="checkbox" name="isKadenSet" {% if consult.isKadenSet %}checked{% endif %}
+                            style="width: 30px; border: none; border-bottom: 1px solid #000; outline: none; text-align: center;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                            {% if user.is_senior %}disabled{% endif %}>
+                        <span style="white-space: nowrap;">家電セット</span>
+                    </span>
+
+                    <span style="grid-column: 1; grid-row: 4;">
+                    <input type="checkbox" name="iseSIM" {% if consult.iseSIM %}checked{% endif %}
+                            style="width: 30px; border: none; border-bottom: 1px solid #000; outline: none; text-align: center;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                            {% if user.is_senior %}disabled{% endif %}>
+                        <span style="white-space: nowrap;">eSIM</span>
+                    </span>
+
+                    <span style="grid-column: 2; grid-row: 4;">
+                    <input type="checkbox" name="isRouter" {% if consult.isRouter %}checked{% endif %}
+                            style="width: 30px; border: none; border-bottom: 1px solid #000; outline: none; text-align: center;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                            {% if user.is_senior %}disabled{% endif %}>
+                        <span style="white-space: nowrap;">ルーター</span>
+                    </span>
+
+                    <span style="grid-column: 1; grid-row: 5;">
+                    <input type="checkbox" name="isGroup" {% if consult.isGroup %}checked{% endif %}
+                            style="width: 30px; border: none; border-bottom: 1px solid #000; outline: none; text-align: center;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                            {% if user.is_senior %}disabled{% endif %}>
+                        <span style="white-space: nowrap;">グループ</span>
+                    </span>
+
+               </div>
+            </div>
+        </div>
+     </div>
+    </div>
+    </div>
+
+
+    <div id="tab-senior" style="display: none;">
+        <div style="display: flex; gap: 20px; width: 100%;">
+        <div style="flex: 1;">
+            <div style="margin-bottom: 20px; border-bottom: 2px solid #333; padding-bottom: 10px;">
+                <span style="font-size: 14px; color: #666;">お客様名：</span>
+                <span style="white-space: nowrap;">{{ customer.name }}</span>
+            </div>
+        
+            <table style="width: 100%; table-layout:fixed; border-collapse: collapse; margin-top: 10px;">
+                <tr>
+                    <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4; width: 15%; font-size: 85%;">現在キャリア</th>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;" placeholder="例: ドコモ"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.carrier1 }}</span>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.carrier2 }}</span>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.carrier3 }}</span>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.carrier4 }}</span>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.carrier5 }}</span>
+                    </td>
+                </tr>
+                <tr>
+                    <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">現在の機種</th>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;" placeholder="例: iPhone 15"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.device1 }}</span>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.device2 }}</span>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.device3 }}</span>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.device4 }}</span>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.device5 }}</span>
+                    </td>
+                </tr>
+                <tr>
+                    <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4; font-size: 85%;">データ通信料(GB)</th>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;" placeholder="例: 10GB"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.mobileData1 }}</span>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.mobileData2 }}</span>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.mobileData3 }}</span>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.mobileData4 }}</span>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.mobileData5 }}</span>
+                    </td>
+                </tr>
+                <tr>
+                    <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">通話料</th>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;" placeholder="例: 24Hカケホ・約500円"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.talkCost1 }}</span>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.talkCost2 }}</span>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.talkCost3 }}</span>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.talkCost4 }}</span>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.talkCost5 }}</span>
+                    </td>
+                </tr>
+                <tr>
+                    <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">支払額</th>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;" placeholder="例: 〇〇〇〇円"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.totalCost1 }}</span>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.totalCost2 }}</span>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.totalCost3 }}</span>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.totalCost4 }}</span>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <span style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>{{ consult.totalCost5 }}</span>
+                    </td>
+                </tr>
+                <!-- <tr>
+                    <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">その他メモ</th>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <textarea name="junior_memo" style="width: 100%; height: 100px; border: none; outline: none;"
+                                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                                {% if not user.is_senior %}disabled{% endif %}>{{ consult.junior_memo|default_if_none:"" }}</textarea>
+                    </td>
+                </tr> -->
+            </table>
+            <h2 style="margin-top: 5;">　↓　3,850円 / 4,950円　ｘ
+                    <input type="text" name="MNPCount" value="{{ consult.MNPCount|default_if_none:'' }}"
+                        style="width: 6%; border: none; outline: none; font-size: 30; text-align: center;"
+                        hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                        {% if not user.is_senior %}disabled{% endif %}>
+            台＜ＭＮＰ＞</h2>
+
+            <table style="width: 100%; table-layout:fixed; border-collapse: collapse; margin-top: 10px;">
+                <tr>
+                    <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4; width: 15%; font-size: 85%;">キャリア</th>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewCarrier1" value="{{ consult.SnewCarrier1|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;" placeholder="例: AU"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewCarrier2" value="{{ consult.SnewCarrier2|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewCarrier3" value="{{ consult.SnewCarrier3|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewCarrier4" value="{{ consult.SnewCarrier4|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewCarrier5" value="{{ consult.SnewCarrier5|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                </tr>
+                <tr>
+                    <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">希望機種</th>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewDevice1" value="{{ consult.SnewDevice1|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;" placeholder="例: iPhone 15"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewDevice2" value="{{ consult.SnewDevice2|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewDevice3" value="{{ consult.SnewDevice3|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewDevice4" value="{{ consult.SnewDevice4|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewDevice5" value="{{ consult.SnewDevice5|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                </tr>
+                <tr>
+                    <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4; font-size: 85%;">データ通信料(GB)</th>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewMobileData1" value="{{ consult.SnewMobileData1|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;" placeholder="例: 10GB"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewMobileData2" value="{{ consult.SnewMobileData2|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewMobileData3" value="{{ consult.SnewMobileData3|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewMobileData4" value="{{ consult.SnewMobileData4|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewMobileData5" value="{{ consult.SnewMobileData5|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                </tr>
+                <tr>
+                    <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4; font-size: 85%;">基本料</th>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SbaseCost1" value="{{ consult.SbaseCost1|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SbaseCost2" value="{{ consult.SbaseCost2|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SbaseCost3" value="{{ consult.SbaseCost3|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SbaseCost4" value="{{ consult.SbaseCost4|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SbaseCost5" value="{{ consult.SbaseCost5|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                </tr>
+                <tr>
+                    <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">通話料</th>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewTalkCost1" value="{{ consult.SnewTalkCost1|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;" placeholder="例: 24Hカケホ・約500円"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewTalkCost2" value="{{ consult.SnewTalkCost2|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewTalkCost3" value="{{ consult.SnewTalkCost3|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewTalkCost4" value="{{ consult.SnewTalkCost4|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewTalkCost5" value="{{ consult.SnewTalkCost5|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                </tr>
+                <tr>
+                    <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">カード割</th>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="Scard1" value="{{ consult.Scard1|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="Scard2" value="{{ consult.Scard2|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="Scard3" value="{{ consult.Scard3|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="Scard4" value="{{ consult.Scard4|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="Scard5" value="{{ consult.Scard5|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                </tr>
+                <tr>
+                    <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">でんき割</th>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="Selectric1" value="{{ consult.Selectric1|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="Selectric2" value="{{ consult.Selectric2|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="Selectric3" value="{{ consult.Selectric3|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="Selectric4" value="{{ consult.Selectric4|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="Selectric5" value="{{ consult.Selectric5|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                </tr>
+                <tr>
+                    <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">家族割</th>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="Sfamily1" value="{{ consult.Sfamily1|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="Sfamily2" value="{{ consult.Sfamily2|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="Sfamily3" value="{{ consult.Sfamily3|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="Sfamily4" value="{{ consult.Sfamily4|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="Sfamily5" value="{{ consult.Sfamily5|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                </tr>
+                <tr>
+                    <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">NET割</th>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="Snet1" value="{{ consult.Snet1|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="Snet2" value="{{ consult.Snet2|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="Snet3" value="{{ consult.Snet3|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="Snet4" value="{{ consult.Snet4|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="Snet5" value="{{ consult.Snet5|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                </tr>
+                <tr>
+                    <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">支払額</th>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewTotalCost1" value="{{ consult.SnewTotalCost1|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;" placeholder="例: 〇〇〇〇円"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewTotalCost2" value="{{ consult.SnewTotalCost2|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewTotalCost3" value="{{ consult.SnewTotalCost3|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewTotalCost4" value="{{ consult.SnewTotalCost4|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <input type="text" name="SnewTotalCost5" value="{{ consult.SnewTotalCost5|default_if_none:'' }}"
+                            style="width: 100%; border: none; outline: none;"
+                            hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                            {% if not user.is_senior %}disabled{% endif %}>
+                    </td>
+                </tr>
+                <!-- <tr>
+                    <th style="border: 1px solid #ddd; padding: 8px; background: #f4f4f4;">その他メモ</th>
+                    <td style="border: 1px solid #ddd; padding: 8px;">
+                        <textarea name="junior_memo" style="width: 100%; height: 100px; border: none; outline: none;"
+                                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                                {% if not user.is_senior %}disabled{% endif %}>{{ consult.junior_memo|default_if_none:"" }}</textarea>
+                    </td>
+                </tr> -->
+            </table>
+        
+            頭金<input type="text" name="SdownPaymentValue" value="{{ consult.SdownPaymentValue|default_if_none:'' }}"
+                        style="width: 15%; border: none; outline: none; font-size: 15; text-align: right;"
+                        hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                        {% if not user.is_senior %}disabled{% endif %}>円（当日）　　　
+            
+            補償<input type="text" name="ScompensationValue" value="{{ consult.ScompensationValue|default_if_none:'' }}"
+                        style="width: 15%; border: none; outline: none; font-size: 15; text-align: right;"
+                        hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                        {% if not user.is_senior %}disabled{% endif %}>円/月
+            <br>
+            事務手数料<input type="text" name="ScommissionValue" value="{{ consult.ScommissionValue|default_if_none:'' }}"
+                        style="width: 15%; border: none; outline: none; font-size: 15; text-align: right;"
+                        hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                        {% if not user.is_senior %}disabled{% endif %}>円(初月)　
+
+            データ移行<input type="text" name="SmigrationValue" value="{{ consult.SmigrationValue|default_if_none:'' }}"
+                        style="width: 15%; border: none; outline: none; font-size: 15; text-align: right;"
+                        hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                        {% if not user.is_senior %}disabled{% endif %}>円（当日）
+
+            <br>
+            オプション<input type="text" name="SoptionValue" value="{{ consult.SoptionValue|default_if_none:'' }}"
+                        style="width: 15%; border: none; outline: none; font-size: 15; text-align: right;"
+                        hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                        {% if not user.is_senior %}disabled{% endif %}>円/月 　　
+
+            メール持ち運び<input type="text" name="SmailValue" value="{{ consult.SmailValue|default_if_none:'' }}"
+                        style="width: 15%; border: none; outline: none; font-size: 15; text-align: right;"
+                        hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                        {% if not user.is_senior %}disabled{% endif %}>円/月
+
+        </div>
+
+        <div style="flex: 1;">
+            <h4>利用中Wi-Fi　（
+                <input type="text" name="SGbps" value="{{ consult.Gbps|default_if_none:'' }}"
+                        style="width: 6%; border: none; outline: none; font-size: 15; text-align: center;"
+                        hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                        {% if not user.is_senior %}disabled{% endif %}>bps）
+            </h4>
+            <input type="text" name="SusingWifi" value="{{ consult.usingWifi|default_if_none:'' }}"
+                    style="width: 30%;  font-size: 30; text-align: center; float:left;"
+                    hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                    {% if not user.is_senior %}disabled{% endif %}><h2>＜NET / TEL / TV＞</h2>
+                    
+            <div style="display: grid; grid-template-columns: 50px 150px 150px; grid-template-rows: 30px 30px;">
+                <h1 style="float:left; grid-row: 1/3;">↓</h1><label style="grid-column: 2; grid-row: 1; display: flex; align-items: center; cursor: pointer;">
+                                <input type="radio" name="Sorder" value="新規" {% if consult.order == '新規' %}checked{% endif %}
+                                style="width: 6%; border: none; outline: none; font-size: 30; text-align: center;"
+                                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                                {% if not user.is_senior %}disabled{% endif %}>新規</label>
+
+                                <label style="grid-column: 2; grid-row: 2; display: flex; align-items: center; cursor: pointer;">
+                                    <input type="radio" name="Sorder" value="事業者変更" {% if consult.order == '事業者変更' %}checked{% endif %}
+                                    style="width: 6%; border: none; outline: none; font-size: 30; text-align: center;"
+                                    hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                                    {% if not user.is_senior %}disabled{% endif %}>事業者変更</label>
+                
+                <div style="grid-column: 3; grid-row: 1/3; display: flex; align-items: baseline; padding-left: 10px;">
+                    <span style="white-space: nowrap;">支払額</span>
+                    <input type="text" name="SnowCost" value="{{ consult.nowCost|default_if_none:'' }}"
+                        style="width: 120px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                {% if not user.is_senior %}disabled{% endif %}><span style="white-space: nowrap;">円/月</span>
+
+                </div>
+
+                <div style="grid-column: 3; grid-row: 2/3; display: flex; align-items: baseline; padding-right: 50px;">
+                    <input type="checkbox" name="Srack" {% if consult.rack  %}checked{% endif %}
+                        style="width: 120px; border: none; border-bottom: 1px solid #000; outline: none; text-align: center; font-size: 18px; margin: 0 5px;"
+                        hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                        {% if not user.is_senior %}disabled{% endif %}>
+                    <span style="white-space: nowrap;">ラック検索（</span>
+                    <input type="text" name="SnowRack" value="{{ consult.nowRack|default_if_none:'' }}"
+                        style="width: 30px; border: none; outline: none; font-size: 18px; margin: 0 5px;"
+                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                {% if not user.is_senior %}disabled{% endif %}>
+                    <span style="white-space: nowrap;">bps）</span>
+
+
+                </div>
+                
+            </div>
+
+            <h4>予定Wifi（
+                <input type="text" name="SwillGbps" value="{{ consult.SwillGbps|default_if_none:'' }}"
+                        style="width: 6%; border: none; outline: none; font-size: 20; text-align: center;"
+                        hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                        {% if not user.is_senior %}disabled{% endif %}>bps）
+            </h4>
+                        
+            <input type="text" name="SwillWifi" value="{{ consult.SwillWifi|default_if_none:'' }}"
+                    style="width: 30%;  font-size: 30; text-align: center; float:left;"
+                    hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                    {% if not user.is_senior %}disabled{% endif %}>
+
+            <span style="white-space: nowrap;">　　NET</span>
+                    <input type="text" name="SnetCost" value="{{ consult.SnetCost|default_if_none:'' }}"
+                        style="width: 90px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                {% if not user.is_senior %}disabled{% endif %}><span style="white-space: nowrap;">円/月</span>
+            
+            <br><br>
+            <div style="display: grid; grid-template-columns: 80px 130px 200px; grid-template-rows: 30px 30px 30px 30px 30px;">
+                <span style="grid-column: 1; grid-row: 1; text-align: center;">特典条件</span>
+                <span style="white-space: nowrap; grid-column: 2; grid-row: 1;"><input type="text" name="Stokuten1" value="{{ consult.Stokuten1|default_if_none:'' }}"
+                        style="width: 90px; border: none; border-bottom: 1px solid #000; outline: none; text-align: left; font-size: 18px; margin: 0 5px;"
+                        hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                        {% if not user.is_senior %}disabled{% endif %}></span>
+                
+                <span style="white-space: nowrap; grid-column: 2; grid-row: 2;"><input type="text" name="Stokuten2" value="{{ consult.Stokuten2|default_if_none:'' }}"
+                        style="width: 90px; border: none; border-bottom: 1px solid #000; outline: none; text-align: left; font-size: 18px; margin: 0 5px;"
+                        hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                        {% if not user.is_senior %}disabled{% endif %}></span>
+
+                <span style="grid-column: 2; grid-row: 3;"><input type="text" name="Stokuten3" value="{{ consult.Stokuten3|default_if_none:'' }}"
+                        style="width: 90px; border: none; border-bottom: 1px solid #000; outline: none; text-align: left; font-size: 18px; margin: 0 5px;"
+                        hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                        {% if not user.is_senior %}disabled{% endif %}></span>
+
+                <span style="grid-column: 3; grid-row: 1;">TEL
+                    <input type="text" name="StelCost" value="{{ consult.StelCost|default_if_none:'' }}"
+                        style="width: 90px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                {% if not user.is_senior %}disabled{% endif %}>円/月</span>
+
+                <span style="white-space: nowrap; grid-column: 3; grid-row: 2;">TV
+                    <input type="text" name="StvCost" value="{{ consult.StvCost|default_if_none:'' }}"
+                        style="width: 90px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                {% if not user.is_senior %}disabled{% endif %}>円/月</span>
+
+                <span style="white-space: nowrap; grid-column: 3; grid-row: 3;">Wi-fiルーター
+                    <input type="text" name="Srouter" value="{{ consult.Srouter|default_if_none:'' }}" placeholder="購入orレンタル"
+                        style="width: 90px; border: none; border-bottom: 1px solid #000; outline: none; text-align: left; font-size: 13px; margin: 0 5px;"
+                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                {% if not user.is_senior %}disabled{% endif %}></span>
+
+                <span style="white-space: nowrap; grid-column: 3; grid-row: 4;">その他オプション
+                    <input type="text" name="SothersOP" value="{{ consult.SothersOP|default_if_none:'' }}"
+                        style="width: 90px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                {% if not user.is_senior %}disabled{% endif %}>円/月</span>
+
+                <span style="white-space: nowrap; grid-column: 3; grid-row: 5;">支払額
+                    <input type="text" name="SBBtotalCost" value="{{ consult.SBBtotalCost|default_if_none:'' }}"
+                        style="width: 90px; border: none; border-bottom: 3px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                {% if not user.is_senior %}disabled{% endif %}>円/月</span>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 175px 175px 175px; grid-template-rows: 30px 30px;">
+                <span style="white-space: nowrap; grid-column: 1; grid-row: 1;">工事費
+                    <input type="text" name="SBBinstallationCost" value="{{ consult.SBBinstallationCost|default_if_none:'' }}"
+                        style="width: 90px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                {% if not user.is_senior %}disabled{% endif %}>円</span>
+
+                <span style="white-space: nowrap; grid-column: 1; grid-row: 2;">割引
+                    <input type="text" name="SBBDiscount" value="{{ consult.SBBDiscount|default_if_none:'' }}"
+                        style="width: 90px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                {% if not user.is_senior %}disabled{% endif %}>円</span>
+
+                <span style="white-space: nowrap; grid-column: 2; grid-row: 2;">手数料
+                    <input type="text" name="SadministrationFee" value="{{ consult.SadministrationFee|default_if_none:'' }}"
+                        style="width: 90px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                {% if not user.is_senior %}disabled{% endif %}>円</span>
+
+                <span style="white-space: nowrap; grid-column: 3; grid-row: 2;">　　　契約年数
+                    <input type="text" name="SsubscribeYear" value="{{ consult.SsubscribeYear|default_if_none:'' }}"
+                        style="width: 30px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                {% if not user.is_senior %}disabled{% endif %}>年</span>
+            </div>
+            <hr style="border: #000; border-top: 2px solid black;  margin: 0;">
+            <br>
+            <div style="display: grid; grid-template-columns: 1fr 1fr;">
+                
+                <div style="grid-column: 1/2;">
+                    <div style="display: grid; grid-row: 30px 40px 40px 40px 40px 40px;">
+                        <span style="grid-row: 1;"><input type="text" name="SmobilePhone" value="{{ consult.SmobilePhone|default_if_none:'' }}" placeholder="機種名・容量・色"
+                        style="width: 90%;  font-size: 20; text-align: center;"
+                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                {% if not user.is_senior %}disabled{% endif %}></span>
+                    </div>
+                
+                    <span style="grid-row: 1;">一括
+                    <input type="text" name="SphoneCost" value="{{ consult.SphoneCost|default_if_none:'' }}"
+                        style="width: 100px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                {% if not user.is_senior %}disabled{% endif %}>円（今日現在）</span>
+
+                <span style="grid-row: 1;">　～24か月
+                    <input type="text" name="ScutCost1" value="{{ consult.ScutCost1|default_if_none:'' }}"
+                        style="width: 75px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                {% if not user.is_senior %}disabled{% endif %}>円/月</span>
+
+                <span style="grid-row: 1;">　　　　　　　25～48か月
+                    <input type="text" name="ScutCost2" value="{{ consult.ScutCost2|default_if_none:'' }}"
+                        style="width: 75px; border: none; border-bottom: 1px solid #000; outline: none; text-align: right; font-size: 18px; margin: 0 5px;"
+                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                {% if not user.is_senior %}disabled{% endif %}>円/月</span>
+
+                <span style="grid-row: 1;">　　　　買取日（1週間）
+                    <input type="text" name="Skaitori" value="{{ consult.Skaitori|default_if_none:'' }}" placeholder="〇/〇"
+                        style="width: 75px; border: none; border-bottom: 1px solid #000; outline: none; text-align: center; font-size: 18px; margin: 0 5px;"
+                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                {% if not user.is_senior %}disabled{% endif %}>まで</span>
+
+
+                </div>
+                <div style="grid-column: 2/3;">
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr 1fr;">
+                        <span style="grid-column: 1; grid-row: 1;">
+                            <input type="checkbox" name="SisROM" {% if consult.SisROM %}checked{% endif %}
+                                    style="width: 30px; border: none; border-bottom: 1px solid #000; outline: none; text-align: center;"
+                                    hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                                    {% if not user.is_senior %}disabled{% endif %}>
+                            <span style="white-space: nowrap;">ROM</span>
+                        </span>
+
+                        <span style="grid-column: 2; grid-row: 1;">
+                        <input type="checkbox" name="SopChanged" {% if consult.SopChanged %}checked{% endif %}
+                                style="width: 30px; border: none; border-bottom: 1px solid #000; outline: none; text-align: center;"
+                                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                                {% if not user.is_senior %}disabled{% endif %}>
+                            <span style="white-space: nowrap; font-size: small;">OP・プラン変更</span>
+                        </span>
+
+                        <span style="grid-column: 1; grid-row: 2;">
+                        <input type="checkbox" name="SisIDCard" {% if consult.SisIDCard %}checked{% endif %}
+                                style="width: 30px; border: none; border-bottom: 1px solid #000; outline: none; text-align: center;"
+                                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                                {% if not user.is_senior %}disabled{% endif %}>
+                            <span style="white-space: nowrap;">本人確認</span>
+                        </span>
+
+                        <span style="grid-column: 2; grid-row: 2;">
+                        <input type="checkbox" name="SisTonan" {% if consult.SisTonan %}checked{% endif %}
+                                style="width: 30px; border: none; border-bottom: 1px solid #000; outline: none; text-align: center;"
+                                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                                {% if not user.is_senior %}disabled{% endif %}>
+                            <span style="white-space: nowrap;">盗難デバイス</span>
+                        </span>
+
+                        <span style="grid-column: 1; grid-row: 3;">
+                        <input type="checkbox" name="SisAgree" {% if consult.SisAgree %}checked{% endif %}
+                                style="width: 30px; border: none; border-bottom: 1px solid #000; outline: none; text-align: center;"
+                                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                                {% if not user.is_senior %}disabled{% endif %}>
+                            <span style="white-space: nowrap;">同意書</span>
+                        </span>
+
+                        <span style="grid-column: 2; grid-row: 3;">
+                        <input type="checkbox" name="SisKadenSet" {% if consult.SisKadenSet %}checked{% endif %}
+                                style="width: 30px; border: none; border-bottom: 1px solid #000; outline: none; text-align: center;"
+                                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                                {% if not user.is_senior %}disabled{% endif %}>
+                            <span style="white-space: nowrap;">家電セット</span>
+                        </span>
+
+                        <span style="grid-column: 1; grid-row: 4;">
+                        <input type="checkbox" name="SiseSIM" {% if consult.SiseSIM %}checked{% endif %}
+                                style="width: 30px; border: none; border-bottom: 1px solid #000; outline: none; text-align: center;"
+                                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                                {% if not user.is_senior %}disabled{% endif %}>
+                            <span style="white-space: nowrap;">eSIM</span>
+                        </span>
+
+                        <span style="grid-column: 2; grid-row: 4;">
+                        <input type="checkbox" name="SisRouter" {% if consult.SisRouter %}checked{% endif %}
+                                style="width: 30px; border: none; border-bottom: 1px solid #000; outline: none; text-align: center;"
+                                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                                {% if not user.is_senior %}disabled{% endif %}>
+                            <span style="white-space: nowrap;">ルーター</span>
+                        </span>
+
+                        <span style="grid-column: 1; grid-row: 5;">
+                        <input type="checkbox" name="SisGroup" {% if consult.SisGroup %}checked{% endif %}
+                                style="width: 30px; border: none; border-bottom: 1px solid #000; outline: none; text-align: center;"
+                                hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="change"
+                                {% if not user.is_senior %}disabled{% endif %}>
+                            <span style="white-space: nowrap;">グループ</span>
+                        </span>
+
+                </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    </div>
+    
+
+    <!-- <div style="flex: 1; background-color: #fffdf0; padding: 10px; border-radius: 5px;">
+        <h4 style="color: #d9534f; border-bottom: 2px solid #d9534f;">先輩：コンサル指示</h4>
+        <textarea name="senior_advice" style="width: 100%; height: 200px; padding: 10px; border: 1px solid #ddd;"
+                  hx-swap="none" hx-post="{% url 'consult_detail' customer.id %}" hx-trigger="keyup changed delay:1s"
+                  {% if not user.is_senior %}disabled{% endif %}>{{ consult.senior_advice|default_if_none:"" }}</textarea>
+    </div>
+
+    <div hx-get="{% url 'consult_detail' customer.id %}" 
+         hx-trigger="every 3s [!document.activeElement.matches('input, textarea')]" 
+         hx-target="#consult-ui" hx-swap="innerHTML"></div> -->
+    <div hx-get="{% url 'consult_detail' customer.id %}" 
+     hx-trigger="every 5s [!document.activeElement.matches('input, textarea')]" 
+     hx-target="#consult-ui" hx-swap="outerHTML"></div>
+</form>
+
+<script>
+    // ① 現在のタブを記憶する変数（グローバル変数として定義）
+    if (typeof window.currentActiveTab === 'undefined') {
+        window.currentActiveTab = 'tab-rookie';
+    }
+
+    // ② タブを切り替える関数
+    function switchTab(tabId) {
+        window.currentActiveTab = tabId; // 記憶を更新
+        
+        const rookieTab = document.getElementById('tab-rookie');
+        const seniorTab = document.getElementById('tab-senior');
+        
+        if(rookieTab && seniorTab) {
+            rookieTab.style.display = 'none';
+            seniorTab.style.display = 'none';
+            document.getElementById(tabId).style.display = 'block';
+            
+            document.getElementById('btn-rookie').style.background = (tabId === 'tab-rookie') ? '#007bff' : '#eee';
+            document.getElementById('btn-rookie').style.color = (tabId === 'tab-rookie') ? 'white' : '#333';
+            document.getElementById('btn-senior').style.background = (tabId === 'tab-senior') ? '#007bff' : '#eee';
+            document.getElementById('btn-senior').style.color = (tabId === 'tab-senior') ? 'white' : '#333';
+        }
+    }
+
+    // ③ 画面がHTMXで書き換えられた直後に、記憶していたタブを復元する
+    document.body.addEventListener('htmx:afterSettle', function(evt) {
+        // consult-ui が書き換えられた時だけ実行
+        if (evt.detail.target.id === "consult-ui") {
+            switchTab(window.currentActiveTab);
+        }
+    });
+
+    // ④ 初回読み込み時にもタブを設定
+    switchTab(window.currentActiveTab);
+</script>
